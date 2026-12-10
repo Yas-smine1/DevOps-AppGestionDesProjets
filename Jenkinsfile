@@ -18,6 +18,16 @@ pipeline {
             }
         }
 
+        stage('Analyse SonarQube') {
+            steps {
+                dir('backend') {
+                    withSonarQubeEnv('SonarQube') {
+                        sh 'mvn sonar:sonar -Dsonar.projectKey=DevOps-AppGestionDesProjets'
+                    }
+                }
+            }
+        }
+
         stage('Build de l\'image Docker') {
             steps {
                 sh 'docker build -f Dockerfile -t spring-backend:latest backend'
